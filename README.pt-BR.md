@@ -399,8 +399,10 @@ O CI (`.github/workflows/ci.yml`) roda `ruff`, `ruff format --check`, `mypy` em 
 - **O arquivo inteiro é lido para a memória.** Perfilar 100.000 linhas de 8 colunas levou cerca de 1,5 segundo, e 300.000
   linhas cerca de 5 segundos, na máquina Linux em que escrevi (Python 3.13). Arquivos do Excel e Parquet não são lidos: salve
   como CSV.
-- **O que eu rodei:** os testes, os linters e a checagem por mutação no Python 3.10, 3.13 e 3.14, no Linux. O job do Windows
-  e os outros jobs do workflow eu não vi rodar no GitHub, e não rodei o programa no Windows.
+- **O que eu rodei:** os testes, os linters e a checagem por mutação no Python 3.10, 3.13 e 3.14, no Linux. O workflow
+  rodou no GitHub pela primeira vez em 27 de novembro de 2026; o job do Windows (Python 3.13) falhou no começo, porque um
+  teste supunha que o arquivo de exemplo é baixado com LF, e passa desde que esse teste foi corrigido. Não rodei o
+  programa à mão no Windows.
 - **Não está no PyPI**; instale a partir de um clone, como acima.
 - **Os módulos Python não são uma API.** O que pretendo manter é a linha de comando, os códigos de saída e o relatório JSON.
 
