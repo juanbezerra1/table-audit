@@ -393,8 +393,10 @@ The CI (`.github/workflows/ci.yml`) runs `ruff`, `ruff format --check`, `mypy` i
   from the rest of its column.
 - **The whole file is read into memory.** Profiling 100,000 rows of 8 columns took about 1.5 seconds, and 300,000 rows about
   5 seconds, on the Linux machine where I wrote it (Python 3.13). Excel files and Parquet are not read: save as CSV.
-- **What I have run:** the tests, the linters and the mutation check on Python 3.10, 3.13 and 3.14, on Linux. The Windows
-  job and the other jobs of the workflow I have not seen run on GitHub, and I have not run the program on Windows.
+- **What I have run:** the tests, the linters and the mutation check on Python 3.10, 3.13 and 3.14, on Linux. The
+  workflow ran on GitHub for the first time on 27 November 2026; its Windows job (Python 3.13) failed at first, because
+  a test assumed that the example file is checked out with LF, and it passes since that test was fixed. I have not run
+  the program by hand on Windows.
 - **It is not on PyPI**; install it from a clone, as above.
 - **The Python modules are not an API.** What I intend to keep is the command line, the exit codes and the JSON report.
 
