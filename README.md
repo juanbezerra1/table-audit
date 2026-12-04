@@ -13,6 +13,27 @@ and ends with an exit code that a script can trust. Every table in its examples 
 
 Português: [README.pt-BR.md](README.pt-BR.md)
 
+What it prints for a training file and a test file that share people and rows (synthetic tables from
+[`examples/`](examples); a test runs the command and checks that this block is exactly what it prints).
+[How to read it.](#leakage-a-training-file-and-a-test-file)
+
+```console
+$ table-audit leakage examples/train.csv examples/test.csv --group subject_id --target qc --time date
+table-audit 0.1.0: leakage
+
+train  train.csv: 40 rows x 8 columns
+test   test.csv: 16 rows x 8 columns
+
+findings: 2 errors, 3 warnings
+  error   group-overlap       3 of 5 subject_id values in the test file are also in the training file (8 of 16 test rows) (lines 2, 3, 4, 5, 6 and 3 more; e.g. 'S03', 'S02', 'S07')
+  error   identical-rows      1 test row has the same values as a training row in all 7 columns compared (line 4)
+  warning target-determined   site: each of its 3 values goes with a single qc in the training file; it may be derived from the target or stand in for it
+  warning target-separated    artifact_score: one threshold on it separates the two classes of qc in the training file (AUC 1.000)
+  warning time-order          5 test rows are dated before the last training date, 2026-04-16 (31% of the test file; the first test date is 2026-03-14) (lines 4, 10, 11, 14, 15)
+
+result: FAILED (2 errors)
+```
+
 ## At a glance
 
 | | |
